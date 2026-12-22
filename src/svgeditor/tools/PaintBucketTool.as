@@ -130,7 +130,7 @@ package svgeditor.tools
 			if(obj != highlightedObj) {
 				if(highlightedObj) highlightedObj.filters = [];
 				highlightedObj = obj as DisplayObject;
-				if(highlightedObj && objIsFillable(obj)) highlightedObj.filters = [new GlowFilter(0x28A5DA)];
+				if(highlightedObj && objIsFillable(obj)) highlightedObj.filters = [new GlowFilter(0x28DAA5)];
 			}
 		}
 

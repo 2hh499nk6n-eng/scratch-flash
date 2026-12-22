@@ -577,7 +577,7 @@ public class DrawPropertyUI extends Sprite {
 			g.lineStyle(w, currentValues.color, currentValues.alpha);
 			g.moveTo(0, 0);
 			g.lineTo(65, 0);
-			strokeWidthDisplay.filters = (currentValues.alpha == 0 ? [new GlowFilter(0x28A5DA)] : []);
+			strokeWidthDisplay.filters = (currentValues.alpha == 0 ? [new GlowFilter(0x28DAA5)] : []);
 		}
 		updateStrokeReadout();
 	}

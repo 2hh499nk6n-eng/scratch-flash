@@ -632,6 +632,7 @@ public class ImageEdit extends Sprite {
 				currentTool = new ObjectTransformer(this);
 				break;
 			case 'pathedit':
+			case 'warp':
 				currentTool = new PathEditTool(this);
 				break;
 			case 'path':
@@ -676,6 +677,9 @@ public class ImageEdit extends Sprite {
 				break;
 			case 'bitmapSelect':
 				currentTool = new ObjectTransformer(this);
+				break;
+			case 'lasso':
+				currentTool = new BitmapLassoTool(this);
 				break;
 			case 'paintbucket':
 				currentTool = new PaintBucketTool(this);

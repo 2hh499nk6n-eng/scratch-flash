@@ -42,6 +42,7 @@ import svgeditor.objs.*;
 		public static const tools:Array = [
 			{ name: 'select',		desc: 'Select' },
 			{ name: 'pathedit',		desc: 'Reshape' },
+			{ name: 'warp',			desc: 'Warp vector path' },
 			null, // Space
 			{ name: 'path',			desc: 'Pencil' },
 			{ name: 'vectorLine',	desc: 'Line' },
@@ -219,7 +220,7 @@ import svgeditor.objs.*;
 				var strength:Number = maxStrength * (1 - t.currentCount / t.repeatCount);
 				var dist:Number = 6 + strength * 0.5;
 				strength += 2;
-				var filters:Array = [new GlowFilter(0xFFFFFF, (1 - t.currentCount / t.repeatCount), dist, dist, strength), new GlowFilter(0x28A5DA)];
+				var filters:Array = [new GlowFilter(0xFFFFFF, (1 - t.currentCount / t.repeatCount), dist, dist, strength), new GlowFilter(0x28DAA5)];
 				for each(var dObj:DisplayObject in s.getObjs())
 					dObj.filters = filters;
 

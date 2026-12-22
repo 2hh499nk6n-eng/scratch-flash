@@ -48,7 +48,7 @@ public class TalkBubble extends Sprite {
 		this.style = style;
 		this.source = source;
 		if (style == 'ask') {
-			outlineColor = 0x4AADDE;
+			outlineColor = 0x4ADDAA;
 		} else if (style == 'result') {
 			outlineColor = 0x888888;
 			minWidth = 16;

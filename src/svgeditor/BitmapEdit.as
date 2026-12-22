@@ -54,6 +54,7 @@ public class BitmapEdit extends ImageEdit {
 		{name: 'rect', desc: 'Rectangle', shiftDesc: 'Square'}, {name: 'ellipse', desc: 'Ellipse', shiftDesc: 'Circle'},
 		{name: 'text', desc: 'Text'}, {name: 'paintbucket', desc: 'Fill with color'},
 		{name: 'bitmapEraser', desc: 'Erase'}, {name: 'bitmapSelect', desc: 'Select'},
+		{name: 'lasso', desc: 'Lasso'},
 		{name: 'magicEraser', desc: 'Remove Background'}
 	];
 
@@ -117,6 +118,61 @@ public class BitmapEdit extends ImageEdit {
 		result.y = r.y / 2;
 		workArea.getContentLayer().addChild(result);
 		return result;
+	}
+
+	public function selectLasso(points:Array):void {
+		if (points.length < 3) return;
+
+		var bm:BitmapData = workArea.getBitmap().bitmapData;
+		var left:Number = Number.POSITIVE_INFINITY;
+		var top:Number = Number.POSITIVE_INFINITY;
+		var right:Number = Number.NEGATIVE_INFINITY;
+		var bottom:Number = Number.NEGATIVE_INFINITY;
+		for each (var p:Point in points) {
+			left = Math.min(left, p.x);
+			top = Math.min(top, p.y);
+			right = Math.max(right, p.x);
+			bottom = Math.max(bottom, p.y);
+		}
+
+		var bounds:Rectangle = new Rectangle(
+			Math.floor(left), Math.floor(top),
+			Math.ceil(right) - Math.floor(left) + 1, Math.ceil(bottom) - Math.floor(top) + 1);
+		bounds = bounds.intersection(bm.rect);
+		if (bounds.width < 1 || bounds.height < 1) return;
+
+		var mask:BitmapData = new BitmapData(bounds.width, bounds.height, true, 0);
+		var polygon:Shape = new Shape();
+		polygon.graphics.beginFill(0xFFFFFFFF);
+		polygon.graphics.moveTo(points[0].x - bounds.x, points[0].y - bounds.y);
+		for (var i:int = 1; i < points.length; i++) {
+			polygon.graphics.lineTo(points[i].x - bounds.x, points[i].y - bounds.y);
+		}
+		polygon.graphics.lineTo(points[0].x - bounds.x, points[0].y - bounds.y);
+		polygon.graphics.endFill();
+		mask.draw(polygon);
+
+		var selectionBM:BitmapData = new BitmapData(bounds.width, bounds.height, true, 0);
+		selectionBM.copyPixels(bm, bounds, new Point(0, 0), mask, new Point(0, 0), true);
+		if (stampMode) {
+			highlightTool('bitmapSelect');
+		} else {
+			var background:BitmapData = new BitmapData(bounds.width, bounds.height, true, bgColor());
+			bm.copyPixels(background, background.rect, bounds.topLeft, mask, new Point(0, 0), false);
+			background.dispose();
+		}
+		mask.dispose();
+
+		if (isScene) removeWhiteAroundSelection(selectionBM);
+		var el:SVGElement = SVGElement.makeBitmapEl(selectionBM, 0.5);
+		var result:SVGBitmap = new SVGBitmap(el, el.bitmap);
+		result.redraw();
+		result.x = bounds.x / 2;
+		result.y = bounds.y / 2;
+		workArea.getContentLayer().addChild(result);
+
+		setToolMode('bitmapSelect');
+		(currentTool as ObjectTransformer).select(new Selection([result]));
 	}
 
 	private function removeWhiteAroundSelection(bm:BitmapData):void {

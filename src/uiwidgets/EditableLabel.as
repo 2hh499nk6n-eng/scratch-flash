@@ -99,7 +99,7 @@ public class EditableLabel extends Sprite {
 		var debugAlignment:Boolean = false;
 		if (debugAlignment) {
 			tf.background = true;
-			tf.backgroundColor = 0xA0A0FF;
+			tf.backgroundColor = 0xA0FFA0;
 		}
 		tf.x = 2;
 		tf.y = 1;

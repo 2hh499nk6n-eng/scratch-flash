@@ -457,7 +457,7 @@ package svgeditor
 
 		public function toggleHighlight(on:Boolean):void {
 			return;
-			var filters:Array = on ? [new GlowFilter(0x28A5DA)] : [];
+			var filters:Array = on ? [new GlowFilter(0x28DAA5)] : [];
 			for(var i:uint=0; i<selectedObjects.length; ++i)
 				(selectedObjects[i] as DisplayObject).filters = filters;
 		}

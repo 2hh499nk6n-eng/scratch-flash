@@ -32,8 +32,8 @@ public class CSS {
 	public static function backgroundColor():int { return Scratch.app.isExtensionDevMode ? backgroundColor_ScratchX : backgroundColor_default; }
 
 	// ScratchX
-	public static const topBarColor_ScratchX:int = 0x30485f;
-	public static const backgroundColor_ScratchX:int = 0x3f5975;
+	public static const topBarColor_ScratchX:int = 0x304f3f;
+	public static const backgroundColor_ScratchX:int = 0x3f7561;
 
 	// Colors
 	public static const white:int = 0xFFFFFF;
@@ -48,7 +48,7 @@ public class CSS {
 	public static const buttonLabelOverColor:int = 0xFBA939;
 	public static const offColor:int = 0x8F9193; // 0x9FA1A3
 	public static const onColor:int = textColor; // 0x4C4D4F
-	public static const overColor:int = 0x179FD7;
+	public static const overColor:int = 0x17D779;
 	public static const arrowColor:int = 0xA6A8AC;
 
 	// Fonts

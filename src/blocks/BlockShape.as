@@ -97,7 +97,7 @@ public class BlockShape extends Shape {
 	public function copyFeedbackShapeFrom(b:*, reporterFlag:Boolean, isInsertion:Boolean = false, targetHeight:int = 0):void {
 		// Set my shape from b, which is a Block or BlockArg.
 		var s:BlockShape = b.base;
-		color = 0x0093ff;
+		color = 0x009f66;
 		setShape(s.shape);
 		w = s.w;
 		topH = s.topH;

@@ -165,7 +165,7 @@ package svgeditor.tools
 			if(obj != highlightedObj) {
 				if(highlightedObj) highlightedObj.filters = [];
 				highlightedObj = obj as DisplayObject;
-				if(highlightedObj) highlightedObj.filters = [new GlowFilter(0x28A5DA)];
+				if(highlightedObj) highlightedObj.filters = [new GlowFilter(0x28DAA5)];
 			}
 		}
 	}

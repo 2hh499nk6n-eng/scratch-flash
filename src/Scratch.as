@@ -556,6 +556,8 @@ public class Scratch extends Sprite {
 			'Save now', 'Saved',
 			'Revert', 'Undo Revert', 'Reverting...',
 			'Throw away all changes since opening this project?',
+			'Generate starter project', 'Animation starter', 'Click-to-move starter',
+			'Effects starter', 'Share project file', 'Upload extension file',
 		];
 	}
 
@@ -1053,6 +1055,7 @@ public class Scratch extends Sprite {
 	public function showFileMenu(b:*):void {
 		var m:Menu = new Menu(null, 'File', CSS.topBarColor(), 28);
 		m.addItem('New', createNewProject);
+		m.addItem('Generate starter project', showProjectGenerator);
 		m.addLine();
 
 		// Derived class will handle this
@@ -1068,6 +1071,7 @@ public class Scratch extends Sprite {
 	protected function addFileMenuItems(b:*, m:Menu):void {
 		m.addItem('Load Project', runtime.selectProjectFile);
 		m.addItem('Save Project', exportProjectToFile);
+		m.addItem('Share project file', exportProjectToFile);
 		if (runtime.recording || runtime.ready==ReadyLabel.COUNTDOWN || runtime.ready==ReadyLabel.READY) {
 			m.addItem('Stop Video', runtime.stopVideo);
 		} else {
@@ -1102,6 +1106,62 @@ public class Scratch extends Sprite {
 				d.showOnStage(app.stage);
 			});
 		}
+		var extensionDevManager:ExtensionDevManager = extensionManager as ExtensionDevManager;
+		if (extensionDevManager) {
+			m.addLine();
+			m.addItem('Upload extension file', extensionDevManager.loadAndWatchExtensionFile);
+		}
+	}
+
+	private function showProjectGenerator():void {
+		var m:Menu = new Menu(null, 'Generate starter project', CSS.topBarColor(), 28);
+		m.addItem('Animation starter', function():void { generateProject('animation') });
+		m.addItem('Click-to-move starter', function():void { generateProject('click') });
+		m.addItem('Effects starter', function():void { generateProject('effects') });
+		m.showOnStage(stage);
+	}
+
+	private function generateProject(template:String):void {
+		createNewProjectAndThen(function():void {
+			var target:ScratchObj = viewedObj();
+			if (target && target.isStage) {
+				addNewSprite(new ScratchSprite());
+				target = viewedObj();
+			}
+			if (!target || target.isStage) return;
+
+			var stackData:Array;
+			var title:String;
+			if (template == 'animation') {
+				title = 'Animation starter';
+				stackData = [
+					['whenGreenFlag'],
+					['doForever', [['forward:', 10], ['bounceOffEdge']]]
+				];
+			} else if (template == 'click') {
+				title = 'Click-to-move starter';
+				stackData = [
+					['whenClicked'],
+					['changeXposBy:', 10],
+					['changeYposBy:', 10]
+				];
+			} else {
+				title = 'Effects starter';
+				stackData = [
+					['whenGreenFlag'],
+					['doForever', [['changeGraphicEffect:by:', 'color', 25], ['wait:elapsed:from:', 1]]]
+				];
+			}
+
+			var stack:Block = BlockIO.arrayToStack(stackData, target.isStage);
+			stack.x = 40;
+			stack.y = 40;
+			scriptsPane.addChild(stack);
+			scriptsPane.saveScripts(false);
+			setProjectName(title);
+			setTab('scripts');
+			setSaveNeeded();
+		});
 	}
 
 	public function showEditMenu(b:*):void {

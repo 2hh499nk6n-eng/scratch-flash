@@ -36,7 +36,7 @@ package svgeditor.tools
 		static private const ep_h_fill:uint = 0xCCEECC; // highlight version
 		static private const ep_fill:uint = 0xDDFFDD;
 
-		static private const stroke:uint = 0x28A5DA;
+		static private const stroke:uint = 0x28DAA5;
 		static private const h_opacity:Number = 1.0; // highlight version
 		static private const opacity:Number = 0.6;
 		private var pathEditTool:PathEditTool;

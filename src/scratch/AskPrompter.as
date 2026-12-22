@@ -27,7 +27,7 @@ package scratch {
 public class AskPrompter extends Sprite {
 
 	private const fontSize:int = 13;
-	private const outlineColor:int = 0x4AADDE;
+	private const outlineColor:int = 0x4ADDAA;
 	private const inputFieldColor:int = 0xF2F2F2;
 
 	private var app:Scratch;

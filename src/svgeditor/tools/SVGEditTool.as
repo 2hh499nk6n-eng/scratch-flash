@@ -68,7 +68,7 @@ package svgeditor.tools
 				object = obj;
 
 				if(object) {
-					//(object as DisplayObject).filters = [new GlowFilter(0x28A5DA)];
+					//(object as DisplayObject).filters = [new GlowFilter(0x28DAA5)];
 				}
 			} else {
 				object = null;

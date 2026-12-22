@@ -179,7 +179,7 @@ public class BlockColorEditor extends Sprite {
 		satSlider.x = satBox.x + 20;
 		briSlider.x = briBox.x + 20;
 		hueSlider.y = satSlider.y = briSlider.y = hueBox.y + 30;
-		setColor(0x2F55A5);
+		setColor(0x2FA555);
 	}
 
 	private function setColor(c:int):void {
